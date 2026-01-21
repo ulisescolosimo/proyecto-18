@@ -27,13 +27,13 @@ function StarIcon({ className }: { className?: string }) {
 
 export function Hero() {
   return (
-    <section className="bg-cream py-16 md:py-24 px-6 md:px-12 lg:px-20">
-      <div className="max-w-5xl mx-auto text-center">
+    <section className="bg-cream h-[90vh] flex items-center justify-center px-6 md:px-12 lg:px-20">
+      <div className="max-w-5xl mx-auto text-center w-full">
         {/* Geometric Icons */}
-        <div className="flex items-center justify-center gap-2 md:gap-4 mb-10 md:mb-14">
-          <SquareIcon className="w-16 h-16 md:w-24 md:h-24 text-forest" />
-          <CircleIcon className="w-16 h-16 md:w-24 md:h-24 text-pink" />
-          <StarIcon className="w-16 h-16 md:w-24 md:h-24 text-mint" />
+        <div className="flex items-center justify-center gap-2 md:gap-4 mb-8">
+          <SquareIcon className="w-16 h-16 md:w-24 md:h-24 text-forest animate-spin-slow" />
+          <CircleIcon className="w-16 h-16 md:w-24 md:h-24 text-pink animate-pulse" />
+          <StarIcon className="w-16 h-16 md:w-24 md:h-24 text-mint animate-spin-reverse-slow" />
         </div>
 
         {/* Headline */}
@@ -44,7 +44,7 @@ export function Hero() {
         </h1>
 
         {/* Subheadline */}
-        <p className="text-forest/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-forest/80 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
           Proyecto 18 transforma oyentes, lectores y espectadores en productores.
           <br className="hidden md:block" />
           Cada proyecto cultural se financia y gobierna en comunidad.
