@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 
@@ -11,11 +12,18 @@ export function Header() {
     <header className="bg-cream py-6 px-6 md:px-12 lg:px-20">
       <nav className="flex items-center justify-between max-w-7xl mx-auto">
         {/* Logo */}
-        <Link href="/" className="flex flex-col">
-          <span className="text-forest font-serif text-3xl md:text-4xl font-normal">
-            <span className="italic">P</span>18
-          </span>
-          <span className="text-forest text-xs tracking-wider font-semibold">PROYECTO 18</span>
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-col">
+          <Image 
+            src="/images/header/P18 (2).png" 
+            alt="Proyecto 18" 
+            width={60} 
+            height={30} 
+            className="h-6 sm:h-7 md:h-8 w-auto object-contain"
+            priority
+          />
+          <div className="flex flex-col">
+            <span className="text-forest text-[10px] sm:text-xs tracking-wider font-semibold">PROYECTO 18</span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}

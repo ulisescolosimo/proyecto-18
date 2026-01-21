@@ -12,9 +12,9 @@ export default function HomePage() {
     <main className="min-h-screen bg-cream">
       <Header />
       <Hero />
-      <About />
-      <Quote />
       <Projects />
+      <Quote />
+      <About />
       <Features />
       <ProjectForm />
       <Footer />

@@ -1,11 +1,11 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { DM_Sans, Instrument_Serif } from 'next/font/google'
+import { DM_Sans, Inter_Tight } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const _dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const _instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"] });
+const _interTight = Inter_Tight({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: 'Proyecto 18 | Cuando la audiencia se convierte en dueña del contenido',

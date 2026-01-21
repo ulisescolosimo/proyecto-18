@@ -1,66 +1,58 @@
 import Link from "next/link"
-
-function SquareIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} fill="none" stroke="currentColor" strokeWidth="3">
-      <rect x="10" y="10" width="80" height="80" rx="4" />
-    </svg>
-  )
-}
-
-function CircleIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} fill="none" stroke="currentColor" strokeWidth="3">
-      <circle cx="50" cy="50" r="40" />
-    </svg>
-  )
-}
-
-function StarIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} fill="none" stroke="currentColor" strokeWidth="3">
-      <path d="M50 5 L50 95 M5 50 L95 50 M20 20 L80 80 M80 20 L20 80" strokeLinecap="round" />
-      <path d="M50 15 C55 35, 65 45, 85 50 C65 55, 55 65, 50 85 C45 65, 35 55, 15 50 C35 45, 45 35, 50 15" />
-    </svg>
-  )
-}
+import Image from "next/image"
 
 export function Hero() {
   return (
-    <section className="bg-cream h-[90vh] flex items-center justify-center px-6 md:px-12 lg:px-20">
+    <section className="bg-cream min-h-[85vh] lg:h-[90vh] flex items-center justify-center px-4 sm:px-6 md:px-12 lg:px-20 py-8 sm:py-12 lg:py-0">
       <div className="max-w-5xl mx-auto text-center w-full">
         {/* Geometric Icons */}
-        <div className="flex items-center justify-center gap-2 md:gap-4 mb-8">
-          <SquareIcon className="w-16 h-16 md:w-24 md:h-24 text-forest animate-spin-slow" />
-          <CircleIcon className="w-16 h-16 md:w-24 md:h-24 text-pink animate-pulse" />
-          <StarIcon className="w-16 h-16 md:w-24 md:h-24 text-mint animate-spin-reverse-slow" />
+        <div className="flex items-center justify-center mb-6 sm:mb-8 gap-2 sm:gap-0">
+          <Image 
+            src="/images/hero/Rectangle 884.png" 
+            alt="Cuadrado" 
+            width={96} 
+            height={96} 
+            className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
+          />
+          <Image 
+            src="/images/hero/Ellipse 2.png" 
+            alt="Círculo" 
+            width={96} 
+            height={96} 
+            className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
+          />
+          <Image 
+            src="/images/hero/Star 2.png" 
+            alt="Estrella" 
+            width={96} 
+            height={96} 
+            className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
+          />
         </div>
 
         {/* Headline */}
-        <h1 className="text-forest font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight mb-6 text-balance">
+        <h1 className="text-[#0B2F23] font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[66px] font-bold leading-[92%] mb-4 sm:mb-6 text-balance text-center px-2 sm:px-0">
           Cuando la audiencia se convierte{" "}
           <br className="hidden md:block" />
           en dueña del contenido
         </h1>
 
         {/* Subheadline */}
-        <p className="text-forest/80 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
-          Proyecto 18 transforma oyentes, lectores y espectadores en productores.
-          <br className="hidden md:block" />
-          Cada proyecto cultural se financia y gobierna en comunidad.
+        <p className="text-[#0B2F23] font-serif text-base sm:text-lg md:text-xl lg:text-2xl font-normal leading-[120%] sm:leading-[100%] max-w-3xl mx-auto mb-8 sm:mb-10 text-center px-4 sm:px-0">
+          Proyecto 18 transforma oyentes, lectores y espectadores en productores. Cada proyecto cultural se financia y gobierna en comunidad.
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Link
             href="#proyectos"
-            className="bg-forest text-cream px-8 py-4 rounded-full font-medium text-lg hover:bg-forest-light transition-colors w-full sm:w-auto"
+            className="bg-[#2CAF87] text-cream px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:opacity-90 transition-opacity w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
             Ver proyectos
           </Link>
           <Link
             href="#quienes-somos"
-            className="bg-transparent border-2 border-forest text-forest px-8 py-4 rounded-full font-medium text-lg hover:bg-forest hover:text-cream transition-colors w-full sm:w-auto"
+            className="bg-transparent border-2 border-forest text-forest px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:bg-forest hover:text-cream transition-colors w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
           >
             Quiénes somos
           </Link>

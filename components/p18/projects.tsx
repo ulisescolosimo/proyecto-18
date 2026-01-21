@@ -14,7 +14,7 @@ interface Project {
 const projects: Project[] = [
   {
     id: "buenas-tardes-china",
-    image: "/images/project-radio.jpg",
+    image: "/images/projects/chinos.jpg",
     category: "Radio",
     categoryColor: "bg-mint text-forest",
     title: "Buenas tardes China",
@@ -23,7 +23,7 @@ const projects: Project[] = [
   },
   {
     id: "entrevistas-mundiales",
-    image: "/images/project-entrevistas.jpg",
+    image: "/images/projects/cayetano.png",
     category: "Entrevistas",
     categoryColor: "bg-pink text-cream",
     title: "Entrevistas Mundiales",
@@ -32,7 +32,7 @@ const projects: Project[] = [
   },
   {
     id: "el-ultimo-mundial",
-    image: "/images/project-mundial.jpg",
+    image: "/images/projects/victorhugo.png",
     category: "Derechos Mundial",
     categoryColor: "bg-mint text-forest",
     title: "El Último Mundial",
@@ -43,33 +43,41 @@ const projects: Project[] = [
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="bg-forest rounded-3xl overflow-hidden flex flex-col">
+    <article className="bg-forest rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
       {/* Image Container */}
-      <div className="relative h-64 md:h-72">
+      <div className={`relative h-56 sm:h-64 md:h-80 flex items-center justify-center ${project.id === "el-ultimo-mundial" ? "bg-black" : ""}`}>
         <Image
           src={project.image || "/placeholder.svg"}
           alt={project.title}
           fill
           className="object-cover"
+          style={{
+            objectPosition: project.id === "buenas-tardes-china" || project.id === "entrevistas-mundiales" 
+              ? "center top" 
+              : "center center"
+          }}
         />
         {/* Category Badge */}
-        <span className={`absolute top-4 right-4 px-4 py-2 rounded-full text-sm font-medium ${project.categoryColor}`}>
+        <span className={`absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium ${project.categoryColor}`}>
           {project.category}
         </span>
       </div>
 
       {/* Content */}
-      <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-cream font-serif text-2xl font-bold mb-1">{project.title}</h3>
-        <p className="text-mint font-medium text-sm mb-4">{project.author}</p>
-        <p className="text-cream/80 text-sm leading-relaxed mb-6 flex-grow">{project.description}</p>
+      <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-grow">
+        <h3 className="text-cream text-xl sm:text-2xl font-bold mb-1 leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{project.title}</h3>
+        <p className="text-[#6CE983] text-base sm:text-lg font-bold mb-3 sm:mb-4 leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{project.author}</p>
+        <p className="text-cream/80 text-sm font-normal leading-[130%] mb-4 sm:mb-6 flex-grow" style={{ fontFamily: 'Inter Tight' }}>{project.description}</p>
         
-        <Link
-          href={`/proyectos/${project.id}`}
-          className="inline-flex items-center justify-center bg-transparent border-2 border-cream text-cream px-6 py-3 rounded-full font-medium hover:bg-cream hover:text-forest transition-colors"
-        >
-          Apoyar proyecto
-        </Link>
+        <div className="flex justify-end">
+          <Link
+            href={`/proyectos/${project.id}`}
+            className="inline-flex items-center justify-center bg-[#F6F0E0] text-[#0B3023] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base leading-[100%] hover:opacity-90 transition-opacity min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+            style={{ fontFamily: 'Inter Tight' }}
+          >
+            Apoyar proyecto
+          </Link>
+        </div>
       </div>
     </article>
   )
@@ -77,20 +85,20 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function Projects() {
   return (
-    <section id="proyectos" className="bg-cream py-16 md:py-24 px-6 md:px-12 lg:px-20">
+    <section id="proyectos" className="bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="mb-12">
-          <h2 className="text-forest font-serif text-3xl md:text-4xl font-bold mb-2">
+        <div className="mb-8 sm:mb-10 md:mb-12">
+          <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 leading-[100%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
             Proyectos en comunidad
           </h2>
-          <p className="text-forest/70">
+          <p className="text-forest/70 text-base sm:text-lg md:text-[23px] font-normal leading-[120%] sm:leading-[100%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
             Cada proyecto es financiado y gobernado por su propia audiencia
           </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

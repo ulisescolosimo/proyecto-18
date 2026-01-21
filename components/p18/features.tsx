@@ -66,51 +66,20 @@ function FeatureCard({ feature }: { feature: Feature }) {
   const IconComponent = feature.icon
   
   return (
-    <div className="bg-cream border border-forest/20 rounded-2xl p-6 md:p-8">
-      <IconComponent className="w-12 h-12 text-forest mb-6" />
-      <h3 className="text-forest font-serif text-xl md:text-2xl font-bold mb-4">{feature.title}</h3>
-      <p className="text-forest/70 text-sm leading-relaxed">{feature.description}</p>
+    <div className="bg-cream rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8" style={{ border: '2px solid #0B3023' }}>
+      <IconComponent className="w-10 h-10 sm:w-12 sm:h-12 text-forest mb-4 sm:mb-5 md:mb-6" />
+      <h3 className="text-xl sm:text-2xl md:text-[28px] font-extrabold mb-3 sm:mb-4 leading-[100%]" style={{ fontFamily: 'Inter Tight', color: '#0B3023' }}>{feature.title}</h3>
+      <p className="text-forest/70 text-sm sm:text-base leading-[130%] sm:leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{feature.description}</p>
     </div>
   )
 }
 
 export function Features() {
   return (
-    <section id="transparencia" className="bg-cream py-16 md:py-24 px-6 md:px-12 lg:px-20 relative overflow-hidden">
-      {/* Decorative wavy pattern at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-48 opacity-30 pointer-events-none">
-        <svg
-          viewBox="0 0 1200 200"
-          className="w-full h-full"
-          preserveAspectRatio="xMidYMax slice"
-        >
-          <path
-            d="M-50 50 Q100 0, 200 80 T400 50 T600 100 T800 30 T1000 80 T1250 50"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="8"
-            className="text-mint"
-          />
-          <path
-            d="M-50 100 Q150 50, 300 130 T500 100 T700 150 T900 80 T1100 130 T1250 100"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="8"
-            className="text-mint"
-          />
-          <path
-            d="M-50 150 Q100 100, 250 180 T450 150 T650 200 T850 130 T1050 180 T1250 150"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="8"
-            className="text-mint"
-          />
-        </svg>
-      </div>
-
+    <section id="transparencia" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {features.map((feature) => (
             <FeatureCard key={feature.title} feature={feature} />
           ))}
