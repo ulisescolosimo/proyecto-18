@@ -43,7 +43,7 @@ const projects: Project[] = [
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="bg-forest rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col">
+    <article className="bg-forest rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:shadow-xl hover:shadow-forest/20 hover:-translate-y-1">
       {/* Image Container */}
       <div className={`relative h-56 sm:h-64 md:h-80 flex items-center justify-center ${project.id === "el-ultimo-mundial" ? "bg-black" : ""}`}>
         <Image
@@ -58,7 +58,7 @@ function ProjectCard({ project }: { project: Project }) {
           }}
         />
         {/* Category Badge */}
-        <span className={`absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium ${project.categoryColor}`}>
+        <span className={`absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-transform duration-200 hover:scale-105 ${project.categoryColor}`}>
           {project.category}
         </span>
       </div>
@@ -72,7 +72,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="flex justify-end">
           <Link
             href={`/proyectos/${project.id}`}
-            className="inline-flex items-center justify-center bg-[#F6F0E0] text-[#0B3023] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base leading-[100%] hover:opacity-90 transition-opacity min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+            className="inline-flex items-center justify-center bg-[#F6F0E0] text-[#0B3023] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base leading-[100%] hover:bg-cream hover:shadow-md active:scale-[0.98] transition-all duration-300 ease-out min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
             style={{ fontFamily: 'Inter Tight' }}
           >
             Apoyar proyecto

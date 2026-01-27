@@ -66,8 +66,8 @@ function FeatureCard({ feature }: { feature: Feature }) {
   const IconComponent = feature.icon
   
   return (
-    <div className="bg-cream rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8" style={{ border: '2px solid #0B3023' }}>
-      <IconComponent className="w-10 h-10 sm:w-12 sm:h-12 text-forest mb-4 sm:mb-5 md:mb-6" />
+    <div className="group bg-cream rounded-xl sm:rounded-2xl p-5 sm:p-6 md:p-8 border-2 border-forest transition-all duration-300 ease-out hover:shadow-lg hover:shadow-forest/10 hover:-translate-y-0.5">
+      <IconComponent className="w-10 h-10 sm:w-12 sm:h-12 text-forest mb-4 sm:mb-5 md:mb-6 transition-transform duration-300 ease-out group-hover:scale-105" />
       <h3 className="text-xl sm:text-2xl md:text-[28px] font-extrabold mb-3 sm:mb-4 leading-[100%]" style={{ fontFamily: 'Inter Tight', color: '#0B3023' }}>{feature.title}</h3>
       <p className="text-forest/70 text-sm sm:text-base leading-[130%] sm:leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{feature.description}</p>
     </div>

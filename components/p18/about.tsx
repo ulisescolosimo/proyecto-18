@@ -45,7 +45,7 @@ export function About() {
 
           {/* Right Content - Founders Card */}
           <div className="flex-[2] flex flex-col items-center w-full">
-            <div className="bg-forest rounded-2xl pt-14 sm:pt-16 pb-5 sm:pb-6 md:pt-20 md:pb-8 px-5 sm:px-6 md:px-8 text-center max-w-sm relative w-full">
+            <div className="bg-forest rounded-2xl pt-14 sm:pt-16 pb-5 sm:pb-6 md:pt-20 md:pb-8 px-5 sm:px-6 md:px-8 text-center max-w-sm relative w-full shadow-lg shadow-forest/25 transition-shadow duration-300 hover:shadow-xl hover:shadow-forest/30">
               <div className="flex -space-x-2 justify-center absolute -top-8 left-1/2 transform -translate-x-1/2">
                 <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden border-2 border-white z-10">
                   <Image

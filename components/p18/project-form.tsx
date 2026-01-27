@@ -15,7 +15,7 @@ export function ProjectForm() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/features/Vector (1).png"
+          src="/images/test-p18.png"
           alt=""
           fill
           className="object-cover"
@@ -56,7 +56,7 @@ export function ProjectForm() {
                     type="text"
                     id="projectName"
                     name="projectName"
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px]"
+                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px] transition-shadow duration-200 ease-out placeholder:text-forest/40"
                     required
                   />
                 </div>
@@ -70,7 +70,7 @@ export function ProjectForm() {
                     id="description"
                     name="description"
                     rows={3}
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint resize-none"
+                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint resize-none transition-shadow duration-200 ease-out placeholder:text-forest/40"
                     required
                   />
                 </div>
@@ -83,7 +83,7 @@ export function ProjectForm() {
                   <button
                     type="button"
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px]"
+                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px] transition-shadow duration-200 ease-out"
                   >
                     <span className={category ? "text-forest" : "text-forest/50"}>
                       {category || "Seleccionar categoría"}
@@ -120,7 +120,7 @@ export function ProjectForm() {
                     id="videoLink"
                     name="videoLink"
                     placeholder="https://..."
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/50 min-h-[44px]"
+                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/40 min-h-[44px] transition-shadow duration-200 ease-out"
                   />
                 </div>
 
@@ -134,7 +134,7 @@ export function ProjectForm() {
                     id="email"
                     name="email"
                     placeholder="Correo electrónico"
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/50 min-h-[44px]"
+                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/40 min-h-[44px] transition-shadow duration-200 ease-out"
                     required
                   />
                 </div>
@@ -142,7 +142,7 @@ export function ProjectForm() {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full bg-[#2CAF87] text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-[#2CAF87]/90 transition-colors mt-4 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
+                  className="w-full bg-[#2CAF87] text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:brightness-105 active:scale-[0.99] transition-all duration-300 ease-out mt-4 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream shadow-sm hover:shadow-md"
                 >
                   Enviar propuesta
                 </button>

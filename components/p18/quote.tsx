@@ -14,7 +14,7 @@ export function Quote() {
       </div>
 
       <div className="max-w-4xl mx-auto text-center relative z-20 px-2 sm:px-0">
-        <blockquote className="text-cream text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[86px] font-bold leading-[100%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
+        <blockquote className="text-cream text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[86px] font-bold leading-[1.05] tracking-tight text-balance" style={{ fontFamily: 'Inter Tight', letterSpacing: '-0.02em' }}>
           Lo colectivo no es una <br className="hidden sm:block" /> idea:
           es un <span className="text-[#6CE983]">método</span>.
         </blockquote>

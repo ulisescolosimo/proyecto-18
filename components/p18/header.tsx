@@ -28,13 +28,13 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-10">
-          <Link href="/" className="text-forest font-medium hover:opacity-70 transition-opacity">
+          <Link href="/" className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out">
             INICIO
           </Link>
-          <Link href="#proyectos" className="text-forest font-medium hover:opacity-70 transition-opacity">
+          <Link href="#proyectos" className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out">
             PROYECTOS
           </Link>
-          <Link href="#transparencia" className="text-forest font-medium hover:opacity-70 transition-opacity">
+          <Link href="#transparencia" className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out">
             TRANSPARENCIA
           </Link>
         </div>
@@ -42,7 +42,7 @@ export function Header() {
         {/* Mobile Menu Button */}
         <button
           type="button"
-          className="md:hidden text-forest p-2"
+          className="md:hidden text-forest p-2 rounded-lg hover:bg-forest/5 active:bg-forest/10 transition-colors duration-200 ease-out"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
         >
@@ -56,21 +56,21 @@ export function Header() {
           <div className="flex flex-col gap-4">
             <Link
               href="/"
-              className="text-forest font-medium hover:opacity-70 transition-opacity"
+              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
               onClick={() => setIsMenuOpen(false)}
             >
               INICIO
             </Link>
             <Link
               href="#proyectos"
-              className="text-forest font-medium hover:opacity-70 transition-opacity"
+              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
               onClick={() => setIsMenuOpen(false)}
             >
               PROYECTOS
             </Link>
             <Link
               href="#transparencia"
-              className="text-forest font-medium hover:opacity-70 transition-opacity"
+              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
               onClick={() => setIsMenuOpen(false)}
             >
               TRANSPARENCIA

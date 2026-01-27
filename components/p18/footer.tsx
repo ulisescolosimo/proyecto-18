@@ -32,12 +32,12 @@ export function Footer() {
               <h4 className="text-cream font-bold mb-3 sm:mb-4 text-sm sm:text-base">Enlaces</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link href="#proyectos" className="text-cream/70 hover:text-cream transition-colors text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
+                  <Link href="#proyectos" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
                     Proyectos
                   </Link>
                 </li>
                 <li>
-                  <Link href="#quienes-somos" className="text-cream/70 hover:text-cream transition-colors text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
+                  <Link href="#quienes-somos" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
                     Quénes somos
                   </Link>
                 </li>
@@ -49,7 +49,7 @@ export function Footer() {
               <h4 className="text-cream font-bold mb-3 sm:mb-4 text-sm sm:text-base">Legales</h4>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/terminos" className="text-cream/70 hover:text-cream transition-colors text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
+                  <Link href="/terminos" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
                     Términos y condiciones
                   </Link>
                 </li>
