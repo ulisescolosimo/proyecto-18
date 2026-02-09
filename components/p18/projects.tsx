@@ -9,11 +9,13 @@ interface Project {
   title: string
   author: string
   description: string
+  externalUrl?: string
 }
 
 const projects: Project[] = [
   {
     id: "buenas-tardes-china",
+    externalUrl: "https://www.buenastardeschina.com.ar/",
     image: "/images/projects/chinos.jpg",
     category: "Radio",
     categoryColor: "bg-mint text-forest",
@@ -21,41 +23,20 @@ const projects: Project[] = [
     author: "Jairo Straccia y Yamila Segovia",
     description: "Durante siete años fue un programa de radio hasta que fue levantado del aire. Ahora, la comunidad se convirtió en dueña: desde el 18 de agosto, durante 18 semanas, quienes aportan 18 dólares participan de una experiencia única siendo una comunidad activa detrás del programa.",
   },
-  {
-    id: "la-previa-de-la-copa",
-    image: "/images/projects/cayetano.png",
-    category: "Entrevistas",
-    categoryColor: "bg-pink text-cream",
-    title: "La Previa de la Copa",
-    author: "",
-    description: "En la antesala del Mundial 2026, un ciclo de 18 entrevistas en vivo desde el Paseo La Plaza. Lo más importante: las entrevistas las diseña el público. Los socios productores envían preguntas, debaten y definen el guión. Cayetano se convierte en la voz de esa comunidad.",
-  },
-  {
-    id: "el-ultimo-mundial",
-    image: "/images/projects/victorhugo.png",
-    category: "Derechos Mundial",
-    categoryColor: "bg-mint text-forest",
-    title: "El Último Mundial",
-    author: "",
-    description: "La voz más icónica del fútbol argentino podría transmitir por última vez en el Mundial 2026. El proyecto busca financiar colectivamente la compra de los derechos de transmisión radial para que Víctor Hugo vuelva a relatar los goles de la selección. Por última vez, la voz del pueblo va al Mundial.",
-  },
+  // Ocultos por ahora: La Previa de la Copa, El Último Mundial
 ]
 
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="bg-forest rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:shadow-xl hover:shadow-forest/20 hover:-translate-y-1">
       {/* Image Container */}
-      <div className={`relative h-56 sm:h-64 md:h-80 flex items-center justify-center ${project.id === "el-ultimo-mundial" ? "bg-black" : ""}`}>
+      <div className="relative h-56 sm:h-64 md:h-80 flex items-center justify-center">
         <Image
           src={project.image || "/placeholder.svg"}
           alt={project.title}
           fill
           className="object-cover"
-          style={{
-            objectPosition: project.id === "buenas-tardes-china" || project.id === "la-previa-de-la-copa" 
-              ? "center top" 
-              : "center center"
-          }}
+          style={{ objectPosition: "center top" }}
         />
         {/* Category Badge */}
         <span className={`absolute top-3 right-3 sm:top-4 sm:right-4 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-transform duration-200 hover:scale-105 ${project.categoryColor}`}>
@@ -71,7 +52,9 @@ function ProjectCard({ project }: { project: Project }) {
         
         <div className="flex justify-end">
           <Link
-            href={`/proyectos/${project.id}`}
+            href={project.externalUrl || `/proyectos/${project.id}`}
+            target={project.externalUrl ? "_blank" : undefined}
+            rel={project.externalUrl ? "noopener noreferrer" : undefined}
             className="inline-flex items-center justify-center bg-[#F6F0E0] text-[#0B3023] px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base leading-[100%] hover:bg-cream hover:shadow-md active:scale-[0.98] transition-all duration-300 ease-out min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
             style={{ fontFamily: 'Inter Tight' }}
           >
