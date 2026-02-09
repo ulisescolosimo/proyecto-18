@@ -11,7 +11,7 @@ export function ProjectForm() {
   const categories = ["Radio", "Audiovisual", "Editorial", "Experiencia en vivo", "Podcast", "Otro"]
 
   return (
-    <section className="bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
+    <section id="postular" className="bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image

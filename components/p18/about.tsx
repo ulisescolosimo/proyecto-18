@@ -21,24 +21,23 @@ export function About() {
               Quienes somos
             </p>
             
-            <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] leading-[100%] mb-6 sm:mb-8 text-balance">
-              <span style={{ fontFamily: 'Inter Tight', fontWeight: 900 }}>Proyecto 18</span>{" "}
-              <span style={{ fontFamily: 'Inter Tight', fontWeight: 400 }}>es un ecosistema de Orsai</span>{" "}
-              <span style={{ fontFamily: 'Georgia', fontWeight: 400, fontStyle: 'italic', letterSpacing: '-0.05em' }}>Tech</span>{" "}
-              <span style={{ fontFamily: 'Inter Tight', fontWeight: 400 }}>donde las comunidades se crean, se organizan y cumplen objetivos.</span>
+            <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] leading-[100%] mb-6 sm:mb-8 text-balance font-bold" style={{ fontFamily: 'Inter Tight' }}>
+              Proyecto 18 es un laboratorio vivo de Orsai Tech donde las comunidades no solo se mezclan: se organizan, crean y logran cosas juntas.
             </h2>
 
             <div className="space-y-4 sm:space-y-5 md:space-y-6 text-forest">
               <p className="text-base sm:text-lg md:text-[20px] font-normal leading-[140%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
-                <span className="font-bold">Transformamos la manera en que se financian y producen contenidos</span> audiovisuales, radiales, editoriales y experiencias culturales.
+                Estamos cambiando la forma en que se financian y producen contenidos audiovisuales, radiales y experiencias culturales. ¿Cómo?{" "}
+                <span className="font-bold">Ponemos a la audiencia en el centro del proceso.</span>
               </p>
               
               <p className="text-base sm:text-lg md:text-[20px] font-normal leading-[140%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
-                Creamos sistemas transparentes donde los creadores pueden desarrollar sus proyectos con el apoyo directo de quienes los valoran. <span className="font-bold">Cada proyecto mantiene su independencia creativa mientras construye una relación sostenible con su audiencia.</span>
+                Construimos sistemas transparentes para que los creadores puedan trabajar con libertad, acompañados directamente por las personas que creen en sus ideas. Cada proyecto conserva su identidad mientras desarrolla un vínculo sostenible con su comunidad.
               </p>
               
               <p className="text-base sm:text-lg md:text-[20px] font-normal leading-[140%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
-                Desde producciones audiovisuales hasta programas de radio, desde experiencias en vivo hasta contenido editorial: <span className="font-bold">ayudamos a que los proyectos culturales encuentren y potencien su comunidad para alcanzar la sustentabilidad y el crecimiento.</span>
+                Desde documentales hasta programas de radio, desde eventos en vivo hasta libros:{" "}
+                <span className="font-bold">ayudamos a que los proyectos culturales encuentren su público, crezcan con él y se vuelvan posibles.</span>
               </p>
             </div>
           </div>
@@ -65,9 +64,9 @@ export function About() {
                 </div>
               </div>
               <p className="text-white text-lg sm:text-xl md:text-[24px] leading-[130%] sm:leading-[32px] text-center" style={{ fontFamily: 'Inter Tight', letterSpacing: '-0.01em' }}>
-                <span className="font-normal">Una idea de </span><span className="text-white font-bold">Hernán Casciari</span>
+                Una idea de <span className="font-bold">Hernán Casciari</span>
                 <br />
-                <span className="font-normal">y </span><span className="text-white font-bold">Walter Gammarota</span>
+                y <span className="font-bold">Walter Gammarota</span>
               </p>
             </div>
 

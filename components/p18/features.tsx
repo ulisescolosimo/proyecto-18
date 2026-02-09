@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 function SquareIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 60 60" className={className} fill="none" stroke="currentColor" strokeWidth="2">
@@ -33,32 +34,32 @@ const features: Feature[] = [
   {
     icon: SquareIcon,
     title: "Transparencia",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    description: "Mostramos números, decisiones y errores sin maquillaje. Los socios saben cuánto entra, cuánto sale y cómo se decide cada paso del proyecto en tiempo real.",
   },
   {
     icon: StarIcon,
-    title: "Impacto cultural",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    title: "Impacto",
+    description: "Impulsamos obras que nacen desde la comunidad y circulan fuera del mercado tradicional, generando nuevas formas de producir, narrar y compartir cultura.",
   },
   {
     icon: CircleIcon,
     title: "Comunidad",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    description: "Las personas dejan de ser público y se convierten en participantes activos: proponen, votan, financian, difunden y sostienen los proyectos con identidad.",
   },
   {
     icon: SquareIcon,
     title: "Tecnología",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    description: "Desde orsaí Tech desarrollamos plataformas propias, datos abiertos y herramientas simples para producir y distribuir sin intermediarios innecesarios.",
   },
   {
     icon: CircleIcon,
     title: "Interacción",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    description: "El público no solo mira o escucha: conversa, pregunta, opina y modifica el proceso creativo mientras las obras todavía están naciendo en tiempo real también.",
   },
   {
     icon: StarIcon,
     title: "Diversión",
-    description: "Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios. Seguimiento de fondos en tiempo real. Auditoría abierta para todos los socios.",
+    description: "Trabajar en cultura también puede ser emocionante y divertido: celebramos los procesos y los logros compartidos en comunidad con humor y encuentros reales.",
   },
 ]
 
@@ -78,6 +79,19 @@ export function Features() {
   return (
     <section id="transparencia" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
+        {/* Section Title */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 md:mb-12">
+          <Image
+            src="/images/header/P18 (2).png"
+            alt="P18"
+            width={56}
+            height={28}
+            className="h-5 sm:h-6 md:h-7 w-auto object-contain"
+          />
+          <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] font-bold leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>
+            en seis palabras
+          </h2>
+        </div>
         {/* Features Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
           {features.map((feature) => (

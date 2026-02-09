@@ -39,7 +39,7 @@ export function Hero() {
 
         {/* Subheadline */}
         <p className="text-[#0B2F23] font-serif text-base sm:text-lg md:text-xl lg:text-2xl font-normal leading-[1.35] max-w-3xl mx-auto mb-8 sm:mb-10 text-center px-4 sm:px-0 tracking-tight">
-          Proyecto 18 transforma oyentes, lectores y espectadores en productores. Cada proyecto cultural se financia y gobierna en comunidad.
+          Proyecto 18 transforma oyentes y espectadores en productores de un hecho artístico. Cada experiencia cultural se financia y se gobierna en comunidad.
         </p>
 
         {/* CTA Buttons */}
@@ -51,10 +51,10 @@ export function Hero() {
             Ver proyectos
           </Link>
           <Link
-            href="#quienes-somos"
-            className="bg-transparent border-2 border-forest text-forest px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:bg-forest hover:text-cream active:scale-[0.98] transition-all duration-300 ease-out w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+            href="#postular"
+            className="bg-transparent border-2 border-forest text-forest px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:bg-forest hover:text-cream active:scale-[0.98] transition-all duration-300 ease-out w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest whitespace-nowrap"
           >
-            Quiénes somos
+            Postulá tu proyecto
           </Link>
         </div>
       </div>

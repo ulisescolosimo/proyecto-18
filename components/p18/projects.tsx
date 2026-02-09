@@ -22,12 +22,12 @@ const projects: Project[] = [
     description: "Durante siete años fue un programa de radio hasta que fue levantado del aire. Ahora, la comunidad se convirtió en dueña: desde el 18 de agosto, durante 18 semanas, quienes aportan 18 dólares participan de una experiencia única siendo una comunidad activa detrás del programa.",
   },
   {
-    id: "entrevistas-mundiales",
+    id: "la-previa-de-la-copa",
     image: "/images/projects/cayetano.png",
     category: "Entrevistas",
     categoryColor: "bg-pink text-cream",
-    title: "Entrevistas Mundiales",
-    author: "Nico Cayetano",
+    title: "La Previa de la Copa",
+    author: "",
     description: "En la antesala del Mundial 2026, un ciclo de 18 entrevistas en vivo desde el Paseo La Plaza. Lo más importante: las entrevistas las diseña el público. Los socios productores envían preguntas, debaten y definen el guión. Cayetano se convierte en la voz de esa comunidad.",
   },
   {
@@ -36,7 +36,7 @@ const projects: Project[] = [
     category: "Derechos Mundial",
     categoryColor: "bg-mint text-forest",
     title: "El Último Mundial",
-    author: "Víctor Hugo Morales",
+    author: "",
     description: "La voz más icónica del fútbol argentino podría transmitir por última vez en el Mundial 2026. El proyecto busca financiar colectivamente la compra de los derechos de transmisión radial para que Víctor Hugo vuelva a relatar los goles de la selección. Por última vez, la voz del pueblo va al Mundial.",
   },
 ]
@@ -52,7 +52,7 @@ function ProjectCard({ project }: { project: Project }) {
           fill
           className="object-cover"
           style={{
-            objectPosition: project.id === "buenas-tardes-china" || project.id === "entrevistas-mundiales" 
+            objectPosition: project.id === "buenas-tardes-china" || project.id === "la-previa-de-la-copa" 
               ? "center top" 
               : "center center"
           }}
@@ -66,7 +66,7 @@ function ProjectCard({ project }: { project: Project }) {
       {/* Content */}
       <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-grow">
         <h3 className="text-cream text-xl sm:text-2xl font-bold mb-1 leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{project.title}</h3>
-        <p className="text-[#6CE983] text-base sm:text-lg font-bold mb-3 sm:mb-4 leading-[100%]" style={{ fontFamily: 'Inter Tight' }}>{project.author}</p>
+        <p className="text-[#6CE983] text-base sm:text-lg font-bold mb-3 sm:mb-4 leading-[100%] min-h-[1em]" style={{ fontFamily: 'Inter Tight' }}>{project.author || "\u00A0"}</p>
         <p className="text-cream/80 text-sm font-normal leading-[130%] mb-4 sm:mb-6 flex-grow" style={{ fontFamily: 'Inter Tight' }}>{project.description}</p>
         
         <div className="flex justify-end">
@@ -93,7 +93,7 @@ export function Projects() {
             Proyectos en comunidad
           </h2>
           <p className="text-forest/70 text-base sm:text-lg md:text-[23px] font-normal leading-[120%] sm:leading-[100%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
-            Cada proyecto es financiado y gobernado por su propia audiencia
+            Cada experiencia es financiada y dirigida por miles de dueños anónimos.
           </p>
         </div>
 
