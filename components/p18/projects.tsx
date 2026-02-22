@@ -23,7 +23,16 @@ const projects: Project[] = [
     author: "Jairo Straccia y Yamila Segovia",
     description: "Durante siete años fue un programa de radio hasta que fue levantado del aire. Ahora, la comunidad se convirtió en dueña: desde el 18 de agosto, durante 18 semanas, quienes aportan 18 dólares participan de una experiencia única siendo una comunidad activa detrás del programa.",
   },
-  // Ocultos por ahora: La Previa de la Copa, El Último Mundial
+  {
+    id: "el-ultimo-mundial",
+    externalUrl: "https://elultimomundial.com/",
+    image: "/images/projects/victorhugo.png",
+    category: "Radio",
+    categoryColor: "bg-mint text-forest",
+    title: "El Último Mundial",
+    author: "Victor Hugo Morales",
+    description: "Una transmisión hecha por los oyentes, relatada por Víctor Hugo Morales. La comunidad junta lo necesario para comprar los derechos de transmisión del Mundial 2026 y volver a compartir los partidos de la Selección Argentina con su voz.",
+  },
 ]
 
 function ProjectCard({ project }: { project: Project }) {

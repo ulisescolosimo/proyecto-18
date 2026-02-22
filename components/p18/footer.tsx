@@ -43,18 +43,6 @@ export function Footer() {
                 </li>
               </ul>
             </div>
-
-            {/* Legales */}
-            <div>
-              <h4 className="text-cream font-bold mb-3 sm:mb-4 text-sm sm:text-base">Legales</h4>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/terminos" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
-                    Términos y condiciones
-                  </Link>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
