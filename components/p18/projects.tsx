@@ -27,11 +27,11 @@ const projects: Project[] = [
     id: "el-ultimo-mundial",
     externalUrl: "https://elultimomundial.com/",
     image: "/images/projects/victorhugo.png",
-    category: "Radio",
+    category: "Derechos Mundial",
     categoryColor: "bg-mint text-forest",
     title: "El Último Mundial",
     author: "Victor Hugo Morales",
-    description: "Una transmisión hecha por los oyentes, relatada por Víctor Hugo Morales. La comunidad junta lo necesario para comprar los derechos de transmisión del Mundial 2026 y volver a compartir los partidos de la Selección Argentina con su voz.",
+    description: "La voz más icónica del fútbol argentino podría transmitir por última vez en el Mundial 2026. El proyecto busca financiar colectivamente la compra de los derechos de transmisión radial para que Víctor Hugo vuelva a relatar los goles de la selección. Por última vez, la voz del pueblo va al Mundial.",
   },
 ]
 
@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="bg-forest rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:shadow-xl hover:shadow-forest/20 hover:-translate-y-1">
       {/* Image Container */}
-      <div className="relative h-56 sm:h-64 md:h-80 flex items-center justify-center">
+      <div className={`relative h-72 sm:h-64 md:h-80 flex items-center justify-center ${project.id === "el-ultimo-mundial" ? "bg-black" : ""}`}>
         <Image
           src={project.image || "/placeholder.svg"}
           alt={project.title}
@@ -78,7 +78,7 @@ function ProjectCard({ project }: { project: Project }) {
 export function Projects() {
   return (
     <section id="proyectos" className="bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <div className="mb-8 sm:mb-10 md:mb-12">
           <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] font-bold mb-2 leading-[100%] text-balance" style={{ fontFamily: 'Inter Tight' }}>
@@ -90,7 +90,7 @@ export function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
