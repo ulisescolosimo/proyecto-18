@@ -196,3 +196,14 @@
     mix-blend-mode: overlay;
   }
 }
+
+/* Quien pide menos movimiento ve el contenido de una, sin animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-up {
+    animation: none;
+    opacity: 1;
+  }
+}

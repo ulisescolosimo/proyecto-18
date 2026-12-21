@@ -9,23 +9,26 @@ export function Hero() {
         <div className="flex items-center justify-center mb-6 sm:mb-8 gap-2 sm:gap-0 [&_img]:transition-transform [&_img]:duration-500 [&_img]:ease-out hover:[&_img]:scale-105">
           <Image 
             src="/images/hero/Rectangle 884.png" 
-            alt="Cuadrado" 
+            alt="" 
             width={96} 
             height={96} 
+            priority
             className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
           />
           <Image 
             src="/images/hero/Ellipse 2.png" 
-            alt="Círculo" 
+            alt="" 
             width={96} 
             height={96} 
+            priority
             className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
           />
           <Image 
             src="/images/hero/Star 2.png" 
-            alt="Estrella" 
+            alt="" 
             width={96} 
             height={96} 
+            priority
             className="w-12 h-12 sm:w-16 sm:h-16 md:w-24 md:h-24 object-contain"
           />
         </div>
@@ -46,7 +49,7 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Link
             href="#proyectos"
-            className="bg-[#2CAF87] text-cream px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:brightness-105 active:scale-[0.98] transition-all duration-300 ease-out w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest shadow-sm hover:shadow-md"
+            className="bg-[#2CAF87] text-forest px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:brightness-105 active:scale-[0.98] transition-all duration-300 ease-out w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest shadow-sm hover:shadow-md"
           >
             Ver proyectos
           </Link>

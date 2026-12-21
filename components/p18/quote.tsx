@@ -6,9 +6,10 @@ export function Quote() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0 opacity-30">
         <Image
-          src="/images/test-p18.png"
+          src="/images/test-p18.webp"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
         />
       </div>

@@ -1,23 +1,22 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronDown } from "lucide-react"
 import Image from "next/image"
+import { CATEGORIES } from "@/lib/site-config"
+import { postulacionSchema } from "@/lib/schemas"
+import { Field, FormMessage, Honeypot, PrivacyCheckbox, SubmitButton, inputClass, useFormSubmit } from "@/components/p18/form-kit"
 
 export function ProjectForm() {
-  const [category, setCategory] = useState("")
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-
-  const categories = ["Radio", "Audiovisual", "Editorial", "Experiencia en vivo", "Podcast", "Otro"]
+  const { errors, status, message, onSubmit } = useFormSubmit(postulacionSchema, "/api/postular")
 
   return (
-    <section id="postular" className="bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
+    <section id="postular" className="scroll-mt-20 bg-cream py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 relative overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/test-p18.png"
+          src="/images/test-p18.webp"
           alt=""
           fill
+          sizes="100vw"
           className="object-cover"
         />
       </div>
@@ -46,106 +45,73 @@ export function ProjectForm() {
 
             {/* Right Form */}
             <div>
-              <form className="space-y-4 sm:space-y-5">
-                {/* Project Name */}
-                <div>
-                  <label htmlFor="projectName" className="block text-[#6CE983] font-medium text-sm mb-2">
-                    Nombre del proyecto
-                  </label>
-                  <input
-                    type="text"
-                    id="projectName"
-                    name="projectName"
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px] transition-shadow duration-200 ease-out placeholder:text-forest/40"
-                    required
-                  />
-                </div>
+              <form className="space-y-4 sm:space-y-5 relative" onSubmit={onSubmit} noValidate>
+                <Field id="projectName" label="Nombre del proyecto" error={errors.projectName}>
+                  {(props) => <input type="text" autoComplete="off" className={inputClass} {...props} />}
+                </Field>
 
-                {/* Description */}
-                <div>
-                  <label htmlFor="description" className="block text-[#6CE983] font-medium text-sm mb-2">
-                    Descripción breve
-                  </label>
-                  <textarea
-                    id="description"
-                    name="description"
-                    rows={3}
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint resize-none transition-shadow duration-200 ease-out placeholder:text-forest/40"
-                    required
-                  />
-                </div>
+                <Field id="description" label="Descripción breve" error={errors.description}>
+                  {(props) => <textarea rows={3} className={`${inputClass} resize-none`} {...props} />}
+                </Field>
 
-                {/* Category */}
-                <div className="relative">
-                  <label htmlFor="category" className="block text-[#6CE983] font-medium text-sm mb-2">
-                    Categoría
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint min-h-[44px] transition-shadow duration-200 ease-out"
-                  >
-                    <span className={category ? "text-forest" : "text-forest/50"}>
-                      {category || "Seleccionar categoría"}
-                    </span>
-                    <ChevronDown className={`w-5 h-5 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`} />
-                  </button>
-                  
-                  {isDropdownOpen && (
-                    <div className="absolute top-full left-0 right-0 mt-1 bg-cream rounded-lg shadow-lg z-20 overflow-hidden">
-                      {categories.map((cat) => (
-                        <button
-                          key={cat}
-                          type="button"
-                          onClick={() => {
-                            setCategory(cat)
-                            setIsDropdownOpen(false)
-                          }}
-                          className="w-full px-4 py-3 text-left text-forest hover:bg-mint/20 transition-colors min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                        >
-                          {cat}
-                        </button>
+                <Field id="category" label="Categoría" error={errors.category}>
+                  {(props) => (
+                    <select defaultValue="" className={inputClass} {...props}>
+                      <option value="" disabled>
+                        Seleccionar categoría
+                      </option>
+                      {CATEGORIES.map((category) => (
+                        <option key={category} value={category}>
+                          {category}
+                        </option>
                       ))}
-                    </div>
+                    </select>
                   )}
-                </div>
+                </Field>
 
-                {/* Video Link */}
-                <div>
-                  <label htmlFor="videoLink" className="block text-[#6CE983] font-medium text-sm mb-2">
-                    Link a video pitch (opcional)
-                  </label>
-                  <input
-                    type="url"
-                    id="videoLink"
-                    name="videoLink"
-                    placeholder="https://..."
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/40 min-h-[44px] transition-shadow duration-200 ease-out"
+                <Field id="audience" label="¿Ya tenés audiencia? ¿De qué tamaño y dónde?" error={errors.audience}>
+                  {(props) => (
+                    <textarea
+                      rows={2}
+                      placeholder="Por ejemplo: 4.000 oyentes por semana en YouTube"
+                      className={`${inputClass} resize-none`}
+                      {...props}
+                    />
+                  )}
+                </Field>
+
+                <Field id="monthlyNeeds" label="¿Qué necesitás para sostenerlo cada mes?" error={errors.monthlyNeeds}>
+                  {(props) => (
+                    <textarea
+                      rows={2}
+                      placeholder="Equipo, estudio, plata: lo que haga falta"
+                      className={`${inputClass} resize-none`}
+                      {...props}
+                    />
+                  )}
+                </Field>
+
+                <Field id="videoLink" label="Link a video pitch (opcional)" error={errors.videoLink}>
+                  {(props) => <input type="url" placeholder="https://..." className={inputClass} {...props} />}
+                </Field>
+
+                <Field id="email" label="Correo de contacto" error={errors.email}>
+                  {(props) => (
+                    <input type="email" autoComplete="email" placeholder="nombre@dominio.com" className={inputClass} {...props} />
+                  )}
+                </Field>
+
+                <PrivacyCheckbox error={errors.privacy} />
+                <Honeypot />
+
+                <div className="pt-2 space-y-4">
+                  <SubmitButton status={status}>Enviar propuesta</SubmitButton>
+                  <FormMessage
+                    status={status}
+                    message={message}
+                    sentText="¡Llegó! Leemos todas las propuestas y te escribimos al correo que nos dejaste."
                   />
                 </div>
-
-                {/* Email */}
-                <div>
-                  <label htmlFor="email" className="block text-[#6CE983] font-medium text-sm mb-2">
-                    Correo de contacto
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Correo electrónico"
-                    className="w-full bg-cream text-forest px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint focus-visible:ring-2 focus-visible:ring-mint placeholder:text-forest/40 min-h-[44px] transition-shadow duration-200 ease-out"
-                    required
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  className="w-full bg-[#2CAF87] text-white font-semibold px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:brightness-105 active:scale-[0.99] transition-all duration-300 ease-out mt-4 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream shadow-sm hover:shadow-md"
-                >
-                  Enviar propuesta
-                </button>
               </form>
             </div>
           </div>

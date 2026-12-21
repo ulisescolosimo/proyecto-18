@@ -2,7 +2,7 @@ import Image from "next/image"
 
 export function About() {
   return (
-    <section id="quienes-somos" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden min-h-screen flex items-center justify-center" style={{ backgroundColor: '#6CE983' }}>
+    <section id="quienes-somos" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden min-h-screen flex items-center justify-center scroll-mt-20" style={{ backgroundColor: '#6CE983' }}>
       {/* Star Decoration */}
       <div className="absolute -bottom-20 -right-20 w-48 h-48 sm:w-64 sm:h-64 md:w-96 md:h-96 opacity-20">
         <Image
@@ -18,7 +18,7 @@ export function About() {
           {/* Left Content */}
           <div className="flex-[3] w-full">
             <p className="text-forest text-lg sm:text-xl md:text-2xl font-medium leading-[100%] mb-3 sm:mb-4" style={{ fontFamily: 'Inter Tight' }}>
-              Quienes somos
+              Quiénes somos
             </p>
             
             <h2 className="text-forest text-2xl sm:text-3xl md:text-[36px] leading-[100%] mb-6 sm:mb-8 text-balance font-bold" style={{ fontFamily: 'Inter Tight' }}>

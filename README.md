@@ -1,30 +1,41 @@
-# Proyecto 18 website
+# Proyecto 18 — proyecto18.org
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Sitio de Proyecto 18, un laboratorio de Orsai Tech. Next.js (App Router) + Tailwind. Vercel despliega la rama `main` en producción.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/walter-orsaiorgs-projects/v0-proyecto-18-website-se)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/eYUWtyR4Kwo)
+## Correrlo
 
-## Overview
+```bash
+npm install
+npm run dev
+```
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+`npm run build` compila y, al final, corre el chequeo de menciones sobre el HTML generado. Si el chequeo falla, el build falla y no se publica.
 
-## Deployment
+## Qué se edita sin tocar el layout
 
-Your project is live at:
+| Qué | Dónde |
+| --- | --- |
+| Números de Transparencia | `data/transparencia.json` (guía en `data/README.md`) |
+| Crédito del pie (`FOOTER_CREDIT`) | `lib/site-config.ts` |
+| Porcentajes de la regla de netos | `lib/site-config.ts` (`TAX_RATE`, `VAT_RATE`) |
+| Proyectos y sus textos | `components/p18/projects.tsx` |
+| Categorías del formulario | `lib/site-config.ts` (`CATEGORIES`) |
 
-**[https://vercel.com/walter-orsaiorgs-projects/v0-proyecto-18-website-se](https://vercel.com/walter-orsaiorgs-projects/v0-proyecto-18-website-se)**
+## Variables de entorno
 
-## Build your app
+Se cargan en Vercel (Settings › Environment Variables). Después de cambiarlas hay que redesplegar.
 
-Continue building your app on:
+| Variable | Para qué | Por defecto |
+| --- | --- | --- |
+| `SHOW_PASARON_COSAS` | En `true`, muestra la tarjeta "Pasaron Cosas" y habilita `/lista-de-espera`. | apagada |
+| `CONTACT_TO_EMAIL` | A dónde llegan las postulaciones y la lista de espera. Acepta varias direcciones separadas por coma. | — |
+| `CONTACT_FROM_EMAIL` | Remitente de esos avisos. Tiene que ser de un dominio verificado en Resend. | — |
+| `RESEND_API_KEY` | Clave de la API de Resend, que es por donde salen los mails. | — |
 
-**[https://v0.app/chat/eYUWtyR4Kwo](https://v0.app/chat/eYUWtyR4Kwo)**
+Si falta alguna de las tres variables de mail, los formularios validan pero avisan que no pudieron enviar. No se guarda nada en ningún otro lado.
 
-## How It Works
+## Reglas del sitio
 
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+- **Transparencia: todo número publicado es neto.** Neto = bruto − 14% de impuestos − 21% de IVA directo (65% del bruto). En el JSON se carga el bruto y el sitio calcula el neto.
+- **Lenguaje:** la audiencia son "participantes" y "personas".
+- **Chequeo de menciones:** `npm run check:menciones` revisa el código y los nombres de archivo; `npm run build` suma el HTML generado. Las reglas están en `scripts/check-menciones.mjs`. Con `SHOW_PASARON_COSAS` apagada, también controla que ese proyecto no se filtre en el HTML.
