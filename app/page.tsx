@@ -4,10 +4,13 @@ import { About } from "@/components/p18/about"
 import { Quote } from "@/components/p18/quote"
 import { HowItWorks } from "@/components/p18/how-it-works"
 import { Projects } from "@/components/p18/projects"
-import { Transparency } from "@/components/p18/transparency"
+import { BtcStatus } from "@/components/p18/btc-status"
 import { Features } from "@/components/p18/features"
 import { ProjectForm } from "@/components/p18/project-form"
 import { Footer } from "@/components/p18/footer"
+
+// El contador de días de BTC se recalcula solo, como mucho una vez por hora.
+export const revalidate = 3600
 
 const stagger = (ms: number) => ({ animationDelay: `${ms}ms` })
 
@@ -24,10 +27,10 @@ export default function HomePage() {
         <Projects />
       </div>
       <div className="animate-fade-in-up opacity-0" style={stagger(280)}>
-        <Quote />
+        <BtcStatus />
       </div>
       <div className="animate-fade-in-up opacity-0" style={stagger(360)}>
-        <Transparency />
+        <Quote />
       </div>
       <div className="animate-fade-in-up opacity-0" style={stagger(440)}>
         <Features />

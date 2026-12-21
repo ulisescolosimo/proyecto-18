@@ -46,9 +46,6 @@ export function Header() {
           <Link href="/#proyectos" className="text-forest hover:underline underline-offset-4 transition-colors duration-300 ease-out">
             PROYECTOS
           </Link>
-          <Link href="/#transparencia" className="text-forest hover:underline underline-offset-4 transition-colors duration-300 ease-out">
-            TRANSPARENCIA
-          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -80,13 +77,6 @@ export function Header() {
               onClick={() => setIsMenuOpen(false)}
             >
               PROYECTOS
-            </Link>
-            <Link
-              href="/#transparencia"
-              className="text-forest font-medium tracking-wide hover:underline underline-offset-4 transition-colors duration-300 ease-out py-1"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              TRANSPARENCIA
             </Link>
           </div>
         </div>

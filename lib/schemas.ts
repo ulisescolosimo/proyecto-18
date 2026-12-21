@@ -1,5 +1,4 @@
 import { z } from "zod"
-import { CATEGORIES } from "@/lib/site-config"
 
 /** Texto obligatorio: mismo mensaje si el campo falta o llega vacío. */
 const text = (message: string) => z.string({ required_error: message, invalid_type_error: message })
@@ -17,42 +16,23 @@ const privacy = z.literal(true, {
 /** Campo trampa para bots: las personas no lo ven y queda vacío. */
 const website = z.string().max(0).optional()
 
-export const postulacionSchema = z.object({
-  projectName: text("Contanos cómo se llama el proyecto.")
+/** "Quiero hablar": lo mínimo para empezar una conversación. */
+export const contactoSchema = z.object({
+  name: text("Decinos cómo te llamás.")
     .trim()
-    .min(2, "Contanos cómo se llama el proyecto.")
+    .min(2, "Decinos cómo te llamás.")
     .max(120, "El nombre es demasiado largo (máximo 120 caracteres)."),
-  description: text("Contanos un poco más: al menos un par de frases sobre el proyecto.")
-    .trim()
-    .min(20, "Contanos un poco más: al menos un par de frases sobre el proyecto.")
-    .max(2000, "La descripción es demasiado larga (máximo 2.000 caracteres)."),
-  category: z.enum(CATEGORIES, {
-    errorMap: () => ({ message: "Elegí una categoría." }),
-  }),
-  audience: text("Contanos si ya tenés audiencia. Si todavía no, poné “todavía no”.")
-    .trim()
-    .min(2, "Contanos si ya tenés audiencia. Si todavía no, poné “todavía no”.")
-    .max(1000, "La respuesta es demasiado larga (máximo 1.000 caracteres)."),
-  monthlyNeeds: text("Contanos qué necesitás cada mes, aunque sea aproximado.")
-    .trim()
-    .min(2, "Contanos qué necesitás cada mes, aunque sea aproximado.")
-    .max(1000, "La respuesta es demasiado larga (máximo 1.000 caracteres)."),
-  videoLink: z
-    .string()
-    .trim()
-    .max(500, "El link es demasiado largo.")
-    .refine((value) => value === "" || /^https?:\/\/\S+\.\S+/.test(value), {
-      message: "El link tiene que empezar con https:// (o dejalo vacío).",
-    })
-    .default(""),
   email,
-  privacy,
+  description: text("Contanos de qué se trata, aunque sea en dos líneas.")
+    .trim()
+    .min(10, "Contanos de qué se trata, aunque sea en dos líneas.")
+    .max(2000, "La descripción es demasiado larga (máximo 2.000 caracteres)."),
   website,
 })
 
 export const listaEsperaSchema = z.object({ email, privacy, website })
 
-export type Postulacion = z.infer<typeof postulacionSchema>
+export type Contacto = z.infer<typeof contactoSchema>
 export type ListaEspera = z.infer<typeof listaEsperaSchema>
 
 /** Un mensaje por campo, para mostrar al lado de cada uno. */

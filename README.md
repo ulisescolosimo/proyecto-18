@@ -15,11 +15,10 @@ npm run dev
 
 | Qué | Dónde |
 | --- | --- |
-| Números de Transparencia | `data/transparencia.json` (guía en `data/README.md`) |
 | Crédito del pie (`FOOTER_CREDIT`) | `lib/site-config.ts` |
-| Porcentajes de la regla de netos | `lib/site-config.ts` (`TAX_RATE`, `VAT_RATE`) |
 | Proyectos y sus textos | `components/p18/projects.tsx` |
-| Categorías del formulario | `lib/site-config.ts` (`CATEGORIES`) |
+| Fecha de regreso de BTC (contador de días) | `lib/btc.ts` |
+| Historia de BTC | `components/p18/btc-status.tsx` |
 
 ## Variables de entorno
 
@@ -28,7 +27,7 @@ Se cargan en Vercel (Settings › Environment Variables). Después de cambiarlas
 | Variable | Para qué | Por defecto |
 | --- | --- | --- |
 | `SHOW_PASARON_COSAS` | En `true`, muestra la tarjeta "Pasaron Cosas" y habilita `/lista-de-espera`. | apagada |
-| `CONTACT_TO_EMAIL` | A dónde llegan las postulaciones y la lista de espera. Acepta varias direcciones separadas por coma. | — |
+| `CONTACT_TO_EMAIL` | A dónde llegan los mensajes de "Quiero hablar" y la lista de espera. Acepta varias direcciones separadas por coma. | — |
 | `CONTACT_FROM_EMAIL` | Remitente de esos avisos. Tiene que ser de un dominio verificado en Resend. | — |
 | `RESEND_API_KEY` | Clave de la API de Resend, que es por donde salen los mails. | — |
 
@@ -36,6 +35,5 @@ Si falta alguna de las tres variables de mail, los formularios validan pero avis
 
 ## Reglas del sitio
 
-- **Transparencia: todo número publicado es neto.** Neto = bruto − 14% de impuestos − 21% de IVA directo (65% del bruto). En el JSON se carga el bruto y el sitio calcula el neto.
 - **Lenguaje:** la audiencia son "participantes" y "personas".
 - **Chequeo de menciones:** `npm run check:menciones` revisa el código y los nombres de archivo; `npm run build` suma el HTML generado. Las reglas están en `scripts/check-menciones.mjs`. Con `SHOW_PASARON_COSAS` apagada, también controla que ese proyecto no se filtre en el HTML.

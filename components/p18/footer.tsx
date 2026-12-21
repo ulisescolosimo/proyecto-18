@@ -40,11 +40,6 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#transparencia" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
-                    Transparencia
-                  </Link>
-                </li>
-                <li>
                   <Link href="/#quienes-somos" className="text-cream/70 hover:text-cream transition-colors duration-300 ease-out text-sm sm:text-base block py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream rounded">
                     Quiénes somos
                   </Link>

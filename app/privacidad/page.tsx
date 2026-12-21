@@ -21,9 +21,8 @@ export default function PrivacidadPage() {
             <section>
               <h2 className="text-xl sm:text-2xl font-bold mb-2">Qué datos te pedimos</h2>
               <p>
-                Solo los que escribís en nuestros formularios. Si postulás un proyecto: el nombre del proyecto, su
-                descripción, la categoría, lo que nos cuentes de tu audiencia y de lo que necesitás, el link a tu video
-                (si lo sumás) y tu correo. Si te anotás en una lista de espera: tu correo.
+                Solo los que escribís en nuestros formularios. Si nos escribís por un proyecto: tu nombre, tu correo y lo que nos
+                cuentes del proyecto. Si te anotás en una lista de espera: tu correo.
               </p>
             </section>
 

@@ -8,8 +8,8 @@ const steps = [
     description: "Quienes participan deciden qué se hace con el fondo común y hacia dónde va el proyecto. Un voto por persona.",
   },
   {
-    title: "Todo se publica con números",
-    description: "Cuánto entró, cuánto salió y qué se votó. A la vista de cualquiera, sin maquillaje.",
+    title: "Todo se cuenta",
+    description: "Qué se votó, qué salió bien y qué no. A la vista de quienes participan, sin maquillaje.",
   },
 ]
 

@@ -33,11 +33,6 @@ const buenasTardesChina: Project = {
   author: "Jairo Straccia y Yamila Segovia",
   description:
     "Siete años al aire, hasta que alguien decidió levantarlo. Hoy el programa es de su comunidad, que lo sostiene con una membresía mensual en dólares. Y el 18 de cada mes vota en vivo qué hacer con el Fondo Chino: el 18% de los fondos compartidos.",
-  timeline: [
-    "Siete años al aire. Un día lo levantaron.",
-    "La comunidad lo sostuvo: 3.000 participantes en siete días.",
-    "Hoy sale todas las mañanas, de lunes a viernes de 6 a 8.",
-  ],
   tags: ["Desde USD 2 (monto libre)", "USD 6", "USD 9", "USD 18"],
   cta: {
     label: "Apoyar proyecto",
@@ -159,7 +154,7 @@ function YourProjectCard() {
           href="#postular"
           className="inline-flex items-center justify-center border-2 border-forest text-forest px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-bold text-sm sm:text-base leading-[100%] hover:bg-forest hover:text-cream active:scale-[0.98] transition-all duration-300 ease-out min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
         >
-          Postulá tu proyecto
+          Quiero hablar
         </Link>
       </div>
     </article>

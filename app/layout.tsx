@@ -9,7 +9,7 @@ const _dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700
 const _interTight = Inter_Tight({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"] });
 
 const title = 'Proyecto 18 | Cuando la audiencia se convierte en dueña del contenido'
-const description = 'Proyecto 18 transforma oyentes, lectores y espectadores en productores. Cada proyecto cultural se financia y se gobierna en comunidad, con los números a la vista.'
+const description = 'Proyecto 18 transforma oyentes, lectores y espectadores en productores. Cada proyecto cultural se financia y se gobierna en comunidad.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

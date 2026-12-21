@@ -57,7 +57,7 @@ export function Hero() {
             href="#postular"
             className="bg-transparent border-2 border-forest text-forest px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg leading-[100%] font-serif hover:bg-forest hover:text-cream active:scale-[0.98] transition-all duration-300 ease-out w-full sm:w-[200px] text-center min-h-[44px] flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest whitespace-nowrap"
           >
-            Postulá tu proyecto
+            Quiero hablar
           </Link>
         </div>
       </div>

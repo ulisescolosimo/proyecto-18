@@ -23,17 +23,3 @@ export const FOOTER_CREDIT: {
   text: "UNA PRODUCCIÓN DE",
   logo: { src: "/images/footer/Orsai Tech (1).png", alt: "Orsai Tech" },
 }
-
-/** Regla de valores netos: neto = bruto − 14% de impuestos − 21% de IVA directo. */
-export const TAX_RATE = 0.14
-export const VAT_RATE = 0.21
-export const NET_FACTOR = 1 - TAX_RATE - VAT_RATE // 0.65
-
-export const CATEGORIES = [
-  "Radio",
-  "Audiovisual",
-  "Editorial",
-  "Experiencia en vivo",
-  "Podcast",
-  "Otro",
-] as const
