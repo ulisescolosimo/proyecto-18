@@ -22,12 +22,12 @@ export function Header() {
         isScrolled ? "py-3 shadow-md shadow-forest/10" : "py-6"
       }`}
     >
-      <nav className="flex items-center justify-between max-w-7xl mx-auto">
+      <nav aria-label="Principal" className="flex items-center justify-between max-w-7xl mx-auto">
         {/* Logo */}
         <Link href="/" className={`flex flex-col transition-all duration-300 ${isScrolled ? "gap-1 sm:gap-1.5" : "gap-2 sm:gap-3"}`}>
           <Image 
             src="/images/header/P18 (2).png" 
-            alt="Proyecto 18" 
+            alt="" 
             width={60} 
             height={30} 
             className={`w-auto object-contain transition-all duration-300 ${isScrolled ? "h-5 sm:h-5 md:h-6" : "h-6 sm:h-7 md:h-8"}`}
@@ -40,14 +40,11 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <div className={`hidden md:flex items-center font-medium tracking-wide transition-all duration-300 ${isScrolled ? "gap-6 text-sm" : "gap-10 text-base"}`}>
-          <Link href="/" className="text-forest hover:text-mint transition-colors duration-300 ease-out">
+          <Link href="/" className="text-forest hover:underline underline-offset-4 transition-colors duration-300 ease-out">
             INICIO
           </Link>
-          <Link href="#proyectos" className="text-forest hover:text-mint transition-colors duration-300 ease-out">
+          <Link href="/#proyectos" className="text-forest hover:underline underline-offset-4 transition-colors duration-300 ease-out">
             PROYECTOS
-          </Link>
-          <Link href="#transparencia" className="text-forest hover:text-mint transition-colors duration-300 ease-out">
-            TRANSPARENCIA
           </Link>
         </div>
 
@@ -57,6 +54,7 @@ export function Header() {
           className="md:hidden text-forest p-2 rounded-lg hover:bg-forest/5 active:bg-forest/10 transition-colors duration-200 ease-out"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={isMenuOpen}
         >
           {isMenuOpen ? <X size={isScrolled ? 20 : 24} /> : <Menu size={isScrolled ? 20 : 24} />}
         </button>
@@ -68,24 +66,17 @@ export function Header() {
           <div className="flex flex-col gap-4">
             <Link
               href="/"
-              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
+              className="text-forest font-medium tracking-wide hover:underline underline-offset-4 transition-colors duration-300 ease-out py-1"
               onClick={() => setIsMenuOpen(false)}
             >
               INICIO
             </Link>
             <Link
-              href="#proyectos"
-              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
+              href="/#proyectos"
+              className="text-forest font-medium tracking-wide hover:underline underline-offset-4 transition-colors duration-300 ease-out py-1"
               onClick={() => setIsMenuOpen(false)}
             >
               PROYECTOS
-            </Link>
-            <Link
-              href="#transparencia"
-              className="text-forest font-medium tracking-wide hover:text-mint transition-colors duration-300 ease-out py-1"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              TRANSPARENCIA
             </Link>
           </div>
         </div>

@@ -34,7 +34,7 @@ const features: Feature[] = [
   {
     icon: SquareIcon,
     title: "Transparencia",
-    description: "Mostramos números, decisiones y errores sin maquillaje. Los socios saben cuánto entra, cuánto sale y cómo se decide cada paso del proyecto en tiempo real.",
+    description: "Mostramos números, decisiones y errores sin maquillaje. Los participantes saben cuánto entra, cuánto sale y cómo se decide cada paso del proyecto en tiempo real.",
   },
   {
     icon: StarIcon,
@@ -77,7 +77,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
 
 export function Features() {
   return (
-    <section id="transparencia" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden">
+    <section id="seis-palabras" className="scroll-mt-20 py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-20 relative overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Title */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 md:mb-12">
